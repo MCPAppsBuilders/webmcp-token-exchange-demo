@@ -1,0 +1,19 @@
+{
+  "name": "webmcp-token-exchange-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node start.mjs",
+    "test": "node start.mjs --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/server": "2.4.0",
+    "jose": "6.1.3",
+    "playwright": "1.58.2",
+    "zod": "4.3.6"
+  }
+}

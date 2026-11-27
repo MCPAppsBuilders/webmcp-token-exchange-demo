@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebMCP Token Exchange Demo</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/agent.js"></script>
+</head>
+<body class="agent">
+  <main class="console">
+    <header class="masthead">
+      <span class="wordmark"><span class="mark" aria-hidden="true">↗</span> WebMCP Lab</span>
+      <span class="environment"><i></i> Local prototype</span>
+    </header>
+    <section class="intro">
+      <p class="eyebrow">WebMCP → OAuth 2.0 → MCP</p>
+      <h1>Check a shipment<br>after the tab closes.</h1>
+      <p>A signed-in shopper grants a client read access. The client checks order A1042 over MCP after the storefront closes.</p>
+    </section>
+    <ol class="steps" aria-label="Demo progress">
+      <li data-step="shop"><span>01</span><strong>Storefront session</strong><small>Sign in as Sam Rivera</small></li>
+      <li data-step="grant"><span>02</span><strong>Scoped approval</strong><small>Native WebMCP tool</small></li>
+      <li data-step="exchange"><span>03</span><strong>Token exchange</strong><small>OAuth 2.0 · RFC 8693</small></li>
+      <li data-step="mcp"><span>04</span><strong>Remote shipment check</strong><small>Streamable HTTP</small></li>
+    </ol>
+    <div class="columns">
+      <section class="card action-panel" aria-labelledby="state-title">
+        <p class="eyebrow">Agent console</p>
+        <h2 id="state-title">Start at the storefront</h2>
+        <p id="status" role="status">Open the merchant tab and sign in to the demo account.</p>
+        <div class="actions"><button id="action">Open storefront</button><button class="secondary" id="reset" hidden>New run</button></div>
+        <div class="result" id="result" hidden>
+          <p class="eyebrow" id="order-id"></p>
+          <strong id="shipment-status"></strong>
+          <p id="shipment-detail"></p>
+        </div>
+        <dl class="context">
+          <div><dt>Client</dt><dd>order-agent</dd></div>
+          <div><dt>Scope</dt><dd>orders:read</dd></div>
+          <div><dt>MCP resource</dt><dd id="resource"></dd></div>
+        </dl>
+        <details>
+          <summary>Model input preview</summary>
+          <p>The demo host shows the messages it would pass to a model.</p>
+          <pre id="model">[]</pre>
+        </details>
+      </section>
+      <section class="card trace-panel" aria-labelledby="trace-title">
+        <div class="trace-heading"><div><p class="eyebrow">Authorization decisions</p><h2 id="trace-title">Live trace</h2></div><span class="environment" id="trace-id">Awaiting run</span></div>
+        <ol id="events" aria-label="Trace events"></ol>
+        <p class="empty" id="empty">Steps appear here as the browser and the servers complete them.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

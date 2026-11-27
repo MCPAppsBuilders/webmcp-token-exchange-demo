@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Supply · Orders</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/shop.js"></script>
+</head>
+<body class="shop">
+  <main class="store" data-webmcp="loading">
+    <header class="masthead">
+      <span class="wordmark"><span class="mark" aria-hidden="true">↗</span> Field Supply</span>
+      <span class="environment">Demo storefront</span>
+    </header>
+    <section class="store-card">
+      <p class="eyebrow">Customer account</p>
+      <h1 id="store-title">Your orders</h1>
+      <p id="shop-status" role="status">Choose a demo account to see its shipment.</p>
+      <div class="accounts" id="accounts">
+        <button data-account="sam">Sign in as Sam Rivera <small>Order A1042</small></button>
+        <button data-account="alex" class="secondary">Sign in as Alex Morgan <small>Order B2051</small></button>
+      </div>
+      <div class="shop-order" id="shop-order" hidden>
+        <span class="eyebrow" id="shop-order-id"></span>
+        <strong id="shop-order-status"></strong>
+        <p id="shop-order-detail"></p>
+      </div>
+      <button id="sign-out" class="secondary" hidden>Sign out</button>
+      <p class="routing" id="routing" role="status"></p>
+    </section>
+    <dialog id="approval" aria-labelledby="consent-heading">
+      <p class="eyebrow">Authorization request</p>
+      <h2 id="consent-heading">Allow order-agent to read your orders?</h2>
+      <p>It can check the shipping status of orders in your account after this tab closes. Access lasts up to five minutes.</p>
+      <dl class="context"><div><dt>Permission</dt><dd id="consent-scope"></dd></div>
+        <div><dt>MCP server</dt><dd id="consent-resource"></dd></div></dl>
+      <div class="actions"><button id="approve">Allow read access</button><button id="decline" class="secondary">Decline</button></div>
+    </dialog>
+  </main>
+</body>
+</html>
